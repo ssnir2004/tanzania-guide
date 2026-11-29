@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>המסע שלנו לטנזניה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: שער הכניסה לספריית מסע משפחתית – חם, ברור, בלי עומס
+   IDEA: שני "כרטיסי מסע" גדולים, ים ויבשה, כמו שני דפים בדרכון
+   PICTURE: איור של אי עם דאו מול איור של סוואנה עם ג'ירפה וג'יפ, כל אחד ממלא את ראש הכרטיס שלו
+   COLOUR and TYPE: טורקיז של זנזיבר מול חום-זהב של הספארי, על רקע חול בהיר; Suez One לכותרות, Heebo לטקסט
+   LAYOUT: כותרת קצרה, שני כרטיסים זה לצד זה (אחד מתחת לשני בטלפון), ובכל כרטיס שני כפתורים גדולים: נוער וילדים */
+:root{color-scheme:light dark;--bg:light-dark(#fbf6ec,#14110c);--ink:light-dark(#22190f,#f4ecdf);--mute:light-dark(#6b5c4a,#c4b5a0);--card:light-dark(#ffffff,#1f1a13);--line:light-dark(#e6d8bd,#3d3426);
+--z:light-dark(#0d6b7d,#2aa3b8);--z2:light-dark(#dff2f4,#123940);--s:light-dark(#8a4b1c,#e3934f);--s2:light-dark(#f8e7c6,#3a2a17);--q:light-dark(#b8165a,#e0457f);--w:light-dark(#1d64b0,#4b93e0);--g:light-dark(#1b7a8c,#3fb0c4);--f:light-dark(#0f4a9e,#5a9ee8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Heebo,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2{font-family:"Suez One",Heebo,serif;font-weight:400;line-height:1.1;margin:0 0 .3em;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,56px)}h2{font-size:clamp(28px,3.6vw,38px)}
+.lead{font-size:19px;color:var(--mute);max-width:56ch;margin:0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);margin-top:28px}
+.trip{background:var(--card);border-radius:24px;overflow:hidden;border:1.5px solid var(--line);display:flex;flex-direction:column}
+.trip svg{display:block;width:100%;height:auto}
+.trip .body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.trip p{margin:0;color:var(--mute)}
+.when{font-weight:700}
+.z .when{color:var(--z)}.s .when{color:var(--s)}.q .when{color:var(--q)}.w .when{color:var(--w)}.g .when{color:var(--g)}.f .when{color:var(--f)}
+.go{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:auto;padding-top:8px}
+.go a{display:flex;flex-direction:column;justify-content:center;min-height:76px;border-radius:16px;padding:10px 14px;text-decoration:none;color:#fff;font:700 20px Heebo,sans-serif}
+.go a small{font-weight:400;font-size:14px;opacity:.9}
+.go a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.z .go a{background:var(--z)}.z .go a.k{background:light-dark(#178fa3,#1f7f90)}
+.s .go a{background:var(--s)}.s .go a.k{background:light-dark(#b3601f,#b8662a)}
+.go a:hover{filter:brightness(1.08)}
+.trip.q{grid-column:1/-1;flex-direction:row;align-items:stretch}
+.trip.q svg{width:clamp(220px,38%,420px);height:auto;flex:none}
+.q .go{grid-template-columns:minmax(0,1fr)}
+.q .go a{background:var(--q);max-width:360px}.w .go a{background:var(--w)}.g .go a{background:var(--g)}.f .go a{background:var(--f)}
+.off{margin-top:28px;border:2px dashed var(--line);border-radius:24px;padding:20px 22px;background:var(--card)}
+.off h2{font-size:clamp(24px,3vw,30px)}.off p{margin:0 0 12px;color:var(--mute)}
+.offrow{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.offbtn{min-height:52px;padding:0 24px;border:0;border-radius:14px;background:var(--s);color:#fff;font:700 18px Heebo,sans-serif;cursor:pointer}
+.offbtn:disabled{opacity:.55;cursor:default}.offbtn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.offmsg{font-size:15px;color:var(--mute)}.offsteps{margin:14px 0 0;padding-inline-start:20px;color:var(--ink)}.offsteps li{margin-bottom:6px}
+.note{font-size:15px;color:var(--mute);margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.trip.q{flex-direction:column}.trip.q svg{width:100%}.q .go a{max-width:none}}
+@media(max-width:380px){.go{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main class="band"><div class="wrap">
+ <h1>המסע שלנו לטנזניה</h1>
+ <p class="lead">ארבע חוברות לפני ובמהלך הטיול: אי התבלינים זנזיבר, וספארי בצפון טנזניה. ובנוסף, משחק טריוויה לכל המשפחה, משחק גיאוגרפיה על מפת העולם, מעבדה שמסבירה איך עובד כדור הארץ, וחוברת על מטוסים ותעופה. בחרו מסע וגיל.</p>
+ <div class="grid">
+  <section class="trip s" aria-labelledby="ts">
+   <svg viewBox="0 0 560 240" role="img" aria-label="איור: סוואנה בשקיעה עם באובב, ג'ירפה וג'יפ ספארי">
+    <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3a15a"/><stop offset="1" stop-color="#fde3b0"/></linearGradient></defs>
+    <rect width="560" height="240" fill="url(#sk)"/><circle cx="380" cy="150" r="56" fill="#ffd06e"/>
+    <rect y="176" width="560" height="64" fill="#d9a85a"/><path d="M0 176 q70 -8 140 0 t140 0 t140 0 t140 0" stroke="#c18e44" stroke-width="4" fill="none"/>
+    <path d="M70 182 q-8 -56 4 -90 h32 q12 34 4 90z" fill="#6e4b2c"/><g stroke="#6e4b2c" stroke-width="7" fill="none" stroke-linecap="round"><path d="M78 96 q-16 -16 -40 -18"/><path d="M86 92 q-4 -24 -20 -36"/><path d="M98 92 q8 -24 28 -30"/><path d="M104 96 q22 -12 42 -10"/></g>
+    <g fill="#5b7a36"><ellipse cx="36" cy="76" rx="16" ry="8"/><ellipse cx="66" cy="54" rx="14" ry="7"/><ellipse cx="128" cy="60" rx="16" ry="8"/><ellipse cx="148" cy="84" rx="16" ry="8"/></g>
+    <g transform="translate(200 62)"><path d="M16 12 L28 80" stroke="#e8b15a" stroke-width="11" stroke-linecap="round"/><ellipse cx="11" cy="10" rx="14" ry="8" fill="#e8b15a"/><path d="M8 2 v-8 M16 2 v-8" stroke="#8a5a2a" stroke-width="3"/><circle cx="5" cy="8" r="2" fill="#222"/><ellipse cx="48" cy="84" rx="32" ry="18" fill="#e8b15a"/><g fill="#a0612a"><circle cx="40" cy="80" r="4"/><circle cx="58" cy="86" r="4"/><circle cx="50" cy="72" r="3"/><circle cx="22" cy="48" r="3"/><circle cx="26" cy="64" r="3"/></g><path d="M24 96 v16 M38 99 v14 M60 99 v14 M74 94 v16" stroke="#e8b15a" stroke-width="6" stroke-linecap="round"/></g>
+    <g transform="translate(400 170)"><rect x="6" y="8" width="100" height="32" rx="7" fill="#5f7a3a"/><rect x="20" y="-6" width="70" height="15" rx="4" fill="#6f8a48"/><rect x="14" y="-16" width="82" height="6" rx="3" fill="#4c632d"/><rect x="28" y="-3" width="20" height="10" fill="#cfe6ee"/><rect x="56" y="-3" width="20" height="10" fill="#cfe6ee"/><circle cx="28" cy="42" r="12" fill="#2b2b2b"/><circle cx="86" cy="42" r="12" fill="#2b2b2b"/></g>
+   </svg>
+   <div class="body">
+    <h2 id="ts">ספארי בצפון טנזניה</h2>
+    <p class="when">1–5 בדצמבר · ארושה, טרנגירה, נדוטו, סרנגטי ונגורונגורו</p>
+    <p>חמישה ימים שמתאימים בדיוק לימי הטיול עם המדריך פסקו: פילים ובאובבים, הנדידה הגדולה, ציידי הסוואנה ומכתש של הר געש. כולל בינגו ספארי לסימון כל חיה שראיתם.</p>
+    <div class="go">
+     <a href="ספארי-לנערים.html">לנוער<small>גיל 15 · כשעה וחצי ביום</small></a>
+     <a class="k" href="ספארי-לילדים.html">לילדים<small>גיל 8 · כשעה ביום, עם מבוגר</small></a>
+    </div>
+   </div>
+  </section>
+  <section class="trip z" aria-labelledby="tz">
+   <svg viewBox="0 0 560 240" role="img" aria-label="איור: אי עם דקלים וספינת דאו עם מפרש משולש על הים">
+    <defs><linearGradient id="zs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd3e0"/><stop offset="1" stop-color="#d9f4f3"/></linearGradient><linearGradient id="zw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1fb3c6"/><stop offset="1" stop-color="#0b6f82"/></linearGradient></defs>
+    <rect width="560" height="240" fill="url(#zs)"/><circle cx="460" cy="60" r="34" fill="#ffc23d"/>
+    <rect y="150" width="560" height="90" fill="url(#zw)"/><path d="M0 166 q35 -8 70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0" stroke="#fff" stroke-width="3" fill="none" opacity=".5"/>
+    <path d="M320 154 q90 -60 240 -34 v34z" fill="#f4dfae"/>
+    <g stroke="#7a5230" stroke-width="8" stroke-linecap="round" fill="none"><path d="M430 140 q-6 -50 16 -92"/><path d="M500 136 q4 -40 -12 -78"/></g>
+    <g fill="#2e9a5a"><path d="M446 50 q-36 -6 -54 18 q30 -4 54 -18z M446 50 q26 -18 54 -6 q-30 6 -54 6z M446 50 q-8 -26 -34 -30 q20 16 34 30z"/><path d="M488 60 q-30 -8 -52 10 q28 -2 52 -10z M488 60 q26 -12 50 0 q-26 4 -50 0z M488 60 q4 -26 26 -34 q-16 18 -26 34z"/></g>
+    <g transform="translate(130 160)"><path d="M-62 0 h132 q-9 24 -40 26 h-58 q-26 -4 -34 -26z" fill="#9a5f33"/><path d="M0 0 V-104" stroke="#5a3a20" stroke-width="5"/><path d="M0 -102 L66 -8 L-48 -8 Q-18 -52 0 -102z" fill="#fbf6ea" stroke="#d9cfb8" stroke-width="2"/><path d="M-48 -8 L58 -100" stroke="#5a3a20" stroke-width="3"/><path d="M0 -104 l18 6 -18 6z" fill="#f2643d"/></g>
+   </svg>
+   <div class="body">
+    <h2 id="tz">זנזיבר: איי התבלינים</h2>
+    <p class="when">5 ימים · היסטוריה, תרבות, ים ותבלינים</p>
+    <p>רוחות המונסון וספינות הדאו, הסולטן שעבר מעומאן, עיר האבן ובית הפלאות, המהפכה והאיחוד, והדייגים ושמורות הים. מבוסס על מחקרים היסטוריים, עם מפות, משחקים וחידונים.</p>
+    <div class="go">
+     <a href="זנזיבר-לנערים.html">לנוער<small>גיל 15 · כשעה וחצי ביום</small></a>
+     <a class="k" href="זנזיבר-לילדים.html">לילדים<small>גיל 8 · כשעה ביום, עם מבוגר</small></a>
+    </div>
+   </div>
+  </section>
+  <section class="trip q" aria-labelledby="tq">
+   <svg viewBox="0 0 420 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="איור: שקיעה מאחורי הקילימנג'רו המושלג, עם עץ שיטה">
+    <defs><linearGradient id="qs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8552a"/><stop offset=".6" stop-color="#f6913a"/><stop offset="1" stop-color="#ffd27a"/></linearGradient></defs>
+    <rect width="420" height="240" fill="url(#qs)"/><circle cx="120" cy="160" r="46" fill="#ffe7a3" opacity=".9"/>
+    <path d="M150 210 L260 120 Q282 104 304 107 Q326 104 346 120 L440 210Z" fill="#6b2a40"/>
+    <path d="M260 120 Q282 104 304 107 Q326 104 346 120 L334 128 L318 120 L304 131 L288 120 L272 129Z" fill="#fff4ea"/>
+    <path d="M0 200 Q140 186 260 198 T420 194 V240 H0Z" fill="#7a3a12"/>
+    <g fill="#2a1208" transform="translate(70 214)"><rect x="-3" y="-48" width="6" height="50"/><path d="M-2-44-22-62M2-40 20-64" stroke="#2a1208" stroke-width="4"/><ellipse cx="0" cy="-68" rx="54" ry="10"/></g>
+    <g font-family="Suez One,serif" fill="#fff"><text x="350" y="64" font-size="56" text-anchor="middle">?</text><text x="395" y="96" font-size="34" text-anchor="middle" opacity=".8">?</text></g>
+   </svg>
+   <div class="body">
+    <h2 id="tq">טריוויה: טנזניה וזנזיבר</h2>
+    <p class="when">כ־300 שאלות · עד 4 שחקנים בתורות</p>
+    <p>שש קטגוריות: זנזיבר, טנזניה, סרנגטי, נדוטו ונגורונגורו, טרנגירה וארושה. אפשר לבחור רמה קלה (גיל 8), מאתגרת (גיל 15) או מעורבת, ואחרי כל תשובה מופיע הסבר קצר.</p>
+    <div class="go">
+     <a href="טריוויה.html">משחקים<small>לבד או כל המשפחה יחד</small></a>
+    </div>
+   </div>
+  </section>
+  <section class="trip q g" aria-labelledby="tg">
+   <svg viewBox="0 0 420 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="איור: מפה עם נהר, הר ונעץ אדום">
+    <rect width="420" height="240" fill="#a9d6de"/>
+    <path d="M40 40 Q120 20 200 50 Q260 30 330 60 Q390 90 380 160 Q360 220 280 210 Q220 230 150 200 Q70 210 50 150 Q20 90 40 40Z" fill="#f1e3c4"/>
+    <path d="M90 70 Q140 110 150 150 Q170 190 240 200" stroke="#1b7a8c" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M250 120 L280 70 L310 120Z" fill="#7a5a40"/><path d="M270 86 L280 70 L290 86 L284 82 L280 88 L276 82Z" fill="#fff"/>
+    <path d="M200 70 L232 66 L236 96 L204 102Z" fill="none" stroke="#b49a68" stroke-width="1.5"/>
+    <g transform="translate(330 150)"><path d="M0 0 C-14 -16 -14 -34 0 -38 C14 -34 14 -16 0 0Z" fill="#d9482b"/><circle cy="-26" r="6" fill="#fff"/></g>
+    <circle cx="120" cy="160" r="20" fill="none" stroke="#1b7a8c" stroke-width="3" stroke-dasharray="4 5"/>
+   </svg>
+   <div class="body">
+    <h2 id="tg">חוקרי העולם</h2>
+    <p class="when">194 מדינות ובירות · 40 הרים · 58 נהרות · 34 אוקיינוסים וימים · 17 יערות · 21 מפלים · עד 4 שחקנים</p>
+    <p>שלושה מצבים על מפת העולם: ״איפה זה?״ (מקישים על המקום, וככל שקרובים יותר מקבלים יותר נקודות), ״מה זה?״ (מזהים מקום שמסומן במפה), ואטלס חופשי שבו מגלים עובדות על כל מקום. בוחרים אזור ורמה, ומקומות שטעיתם בהם חוזרים בהמשך עד שלומדים אותם.</p>
+    <div class="go">
+     <a href="חוקרי-העולם.html">יוצאים לחקור<small>לבד או כל המשפחה יחד</small></a>
+    </div>
+   </div>
+  </section>
+  <section class="trip q f" aria-labelledby="tf">
+   <svg viewBox="0 0 420 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="איור: מטוס נוסעים ממריא בשמיים כחולים מעל עננים">
+    <defs><linearGradient id="fs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f4a9e"/><stop offset="1" stop-color="#7fb8ee"/></linearGradient></defs>
+    <rect width="420" height="240" fill="url(#fs)"/>
+    <g fill="#fff" opacity=".9"><ellipse cx="90" cy="200" rx="80" ry="18"/><ellipse cx="130" cy="188" rx="50" ry="20"/><ellipse cx="340" cy="215" rx="90" ry="16"/></g>
+    <g transform="translate(220 110) rotate(-14)">
+     <path d="M-110 -2 Q-118 -13 -94 -14 L88 -14 Q120 -12 126 0 Q120 12 88 14 L-94 14 Q-118 13 -110 2Z" fill="#fff"/>
+     <path d="M-100 -12 L-118 -48 L-100 -48 L-74 -14Z" fill="#ffc82c"/>
+     <path d="M-8 5 L-56 56 L-32 56 L32 8Z" fill="#dfe8f5"/>
+     <rect x="-24" y="17" width="32" height="11" rx="5.5" fill="#9fb3c8"/>
+     <g fill="#1559b5"><circle cx="96" cy="-4" r="3"/><circle cx="80" cy="-4" r="3"/><circle cx="64" cy="-4" r="3"/><circle cx="48" cy="-4" r="3"/><circle cx="32" cy="-4" r="3"/><circle cx="16" cy="-4" r="3"/><circle cx="0" cy="-4" r="3"/><circle cx="-16" cy="-4" r="3"/><circle cx="-32" cy="-4" r="3"/></g>
+    </g>
+    <rect x="330" y="24" width="64" height="26" rx="5" fill="#ffc82c"/><text x="362" y="43" font-size="15" font-weight="700" text-anchor="middle" fill="#12202f" font-family="Heebo,sans-serif">A1</text>
+   </svg>
+   <div class="body">
+    <h2 id="tf">מסע אל השמיים</h2>
+    <p class="when">8 ״שערים״ · גיל 8 וגיל 15 · מבחן לרישיון טייס צעיר</p>
+    <p>איך מטוס עף (כנף במנהרת רוח), חלקי המטוס, מה קורה בכל שלב בטיסה, השוואה בין סוגי מטוסים מהססנה ועד ה־A380, חברות תעופה וקודים של שדות תעופה, האלפבית של הטייסים, ועובדות מדהימות.</p>
+    <div class="go">
+     <a href="מסע-אל-השמיים.html">עולים למטוס<small>גיל 8 וגיל 15</small></a>
+    </div>
+   </div>
+  </section>
+  <section class="trip q w" aria-labelledby="tw">
+   <svg viewBox="0 0 420 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="איור: השמש וכדור הארץ עם ציר נטוי וקו המשווה">
+    <rect width="420" height="240" fill="#1d64b0"/>
+    <g fill="#fff" opacity=".6"><circle cx="40" cy="30" r="1.6"/><circle cx="380" cy="40" r="1.4"/><circle cx="300" cy="210" r="1.6"/><circle cx="20" cy="200" r="1.2"/><circle cx="210" cy="24" r="1.3"/></g>
+    <circle cx="80" cy="120" r="40" fill="#f5a623"/><circle cx="80" cy="120" r="58" fill="#f5a623" opacity=".2"/>
+    <path d="M128 120 Q190 110 214 118" stroke="#f5a623" stroke-width="3" fill="none" stroke-dasharray="6 6"/>
+    <g transform="translate(290 120) rotate(-23.4)">
+     <circle r="80" fill="#3d8de0"/><path d="M0-80A80 80 0 0 1 0 80A36 80 0 0 0 0-80" fill="#0b2a4a" opacity=".45"/>
+     <ellipse rx="80" ry="13" fill="none" stroke="#ff7a5c" stroke-width="3"/>
+     <path d="M0-102V102" stroke="#fff" stroke-width="3"/>
+     <path d="M-28-36q18-14 42-4q12 16-6 30q-24 6-36-26z M18 10q20-4 28 16q-6 28-24 32q-12-22-4-48z" fill="#8fbf6a"/>
+    </g>
+   </svg>
+   <div class="body">
+    <h2 id="tw">מעבדת העולם</h2>
+    <p class="when">16 ניסויים אינטראקטיביים · גיל 8 וגיל 15</p>
+    <p>אזורי זמן, עונות השנה, שעות אור, למה חם בקו המשווה, למה המטוס ״מתעקל״, קוריוליס, גאות ושפל, לוחות טקטוניים, הרים, הרי געש, רעידות אדמה, השבר הסורי־אפריקאי, השכבות שבתוך כדור הארץ, כוכבי הלכת והאטמוספירה. בכל ניסוי יש הדגמה שאפשר לשחק בה, הסבר לפי גיל וחידון קצר.</p>
+    <div class="go">
+     <a href="מעבדת-העולם.html">לניסויים<small>מסובבים, גוררים ומגלים</small></a>
+    </div>
+   </div>
+  </section>
+ </div>
+
+ <p class="note">להורים: הכוכבים, הסימונים בבינגו ותשובות החידונים נשמרים בכל מכשיר בנפרד. בכל חוברת יש למעלה כפתור "חזרה לכל החוברות".</p>
+</div></main>
+
+</body>
+</html>
